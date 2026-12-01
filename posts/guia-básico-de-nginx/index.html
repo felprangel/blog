@@ -49,7 +49,7 @@ Introdução ao NGINX
 Apesar de ser mais conhecido como um servidor web, o NGINX é basicamente um servidor de proxy reverso.">
 <meta name=author content>
 <link rel=canonical href=https://blog.felpo.dev/posts/guia-b%C3%A1sico-de-nginx/>
-<link crossorigin=anonymous href=/assets/css/stylesheet.6ff46447b1fa3f8a5cc0bcae48088decc3ae37f5fbc99406a3aefc3bf0e6044a.css integrity="sha256-b/RkR7H6P4pcwLyuSAiN7MOuN/X7yZQGo678O/DmBEo=" rel="preload stylesheet" as=style>
+<link crossorigin=anonymous href=/assets/css/stylesheet.5d5c6f9e272755df462c1c24d45bd01c20b7575effbe829627a6ba16edbc3b1e.css integrity="sha256-XVxvnicnVd9GLBwk1FvQHCC3V17/voKWJ6a6Fu28Ox4=" rel="preload stylesheet" as=style>
 <link rel=icon href=https://blog.felpo.dev/favicon.ico>
 <link rel=icon type=image/png sizes=16x16 href=https://blog.felpo.dev/favicon-16x16.png>
 <link rel=icon type=image/png sizes=32x32 href=https://blog.felpo.dev/favicon-32x32.png>
@@ -89,8 +89,8 @@ Entender os arquivos de configuração do NGINX Configurar o NGINX como um servi
 <a href=https://blog.felpo.dev/ accesskey=h title="Felpo Blog (Alt + H)">Felpo Blog</a>
 <div class=logo-switches>
 <button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
-<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
 </button>
 </div>
 </div>
@@ -110,7 +110,7 @@ Entender os arquivos de configuração do NGINX Configurar o NGINX como um servi
 Guia básico de NGINX
 </h1>
 <div class=post-meta>
-<span title='2025-03-31 00:00:00 +0000 UTC'>March 31, 2025</span>
+<span title=2025-03-31T00:00:00+00:00>March 31, 2025</span>
 </div>
 </header>
 <div class="post-content md-content"><p>Hoje vou fazer um dump de tudo que sei de NGINX, mostrando que não é difícil dar manutenção nos arquivos de configuração do seu servidor.</p>
@@ -159,12 +159,12 @@ Guia básico de NGINX
 Isso não significa que o NGINX não consegue lidar com requests que precisam de um processamento por uma linguagem de programação dinâmica. Nesses casos, o NGINX simplesmente delega a tarefa para processos separados como o <a href=https://www.php.net/manual/en/install.fpm.php>PHP-FPM</a>, <a href=https://nodejs.org/pt>Node.js</a> ou <a href=https://www.python.org/>Python</a>. Então, quando o processo termina, o NGINX faz a proxy de resposta de volta pra o cliente.</p>
 <h2 id=como-instalar-o-nginx>Como instalar o NGINX<a hidden class=anchor aria-hidden=true href=#como-instalar-o-nginx>#</a></h2>
 <p>Em sistemas baseados em Debian/Ubuntu normalmente é apenas rodar:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo apt install nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo apt install nginx
 </span></span></code></pre></div><p>Em caso de problemas você pode consultar a <a href=https://nginx.org/en/linux_packages.html>documentação oficial</a></p>
 <p>Após a instalação, o NGINX deve estar registrado como um serviço do <code>systemd</code>. Para checar, execute o seguinte comando:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl status nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl status nginx
 </span></span></code></pre></div><p>Se o serviço estiver rodando, você está pronto para começar. Caso contrário você pode iniciar o serviço com o seguinte comando:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl start nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl start nginx
 </span></span></code></pre></div><p>Por último, para um verificação visual de que tudo está rodando e funcionando como deveria, abra o <code>localhost</code> no seu navegador e você deve conseguir ver a tela inicial do NGINX</p>
 <p><img alt=image loading=lazy src=/images/Pasted%20image%2020250214230141.png></p>
 <p>NGINX normalmente é instalado no diretório <code>/etc/nginx</code> e a maioria do nosso trabalho nas seções que estão por vir vão ser feitas aqui.</p>
@@ -172,7 +172,7 @@ Isso não significa que o NGINX não consegue lidar com requests que precisam de
 <h2 id=introdução-as-configurações-do-nginx>Introdução as configurações do NGINX<a hidden class=anchor aria-hidden=true href=#introdução-as-configurações-do-nginx>#</a></h2>
 <p>Como um servidor web, o trabalho do NGINX é servir conteúdo estático aos clientes. Mas como esse conteúdo vai ser servido é normalmente controlado por arquivos de configuração.</p>
 <p>Os arquivos de configuração do NGINX acabam com a extensão <code>.conf</code> e normalmente estão dentro da pasta <code>/etc/nginx</code>. Vamos começar entrando nesse diretório e listando todos os arquivos:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>cd /etc/nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>cd /etc/nginx
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>ls -lh
 </span></span><span style=display:flex><span>
@@ -184,7 +184,7 @@ Isso não significa que o NGINX não consegue lidar com requests que precisam de
 </span></span><span style=display:flex><span><span style=color:#75715e># -rw-r--r-- 1 root root  636 Feb  5 11:06 scgi_params</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># -rw-r--r-- 1 root root  664 Feb  5 11:06 uwsgi_params</span>
 </span></span></code></pre></div><p>Entre esses arquivos, deve ter um chamado <em>nginx.conf</em>. Esse é o arquivo de configuração principal do NGINX. Você pode dar uma olhada no conteúdo do arquivo com o <code>cat</code>:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>cat nginx.conf
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>cat nginx.conf
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># user  nginx;</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># worker_processes  auto;</span>
@@ -218,7 +218,7 @@ Isso não significa que o NGINX não consegue lidar com requests que precisam de
 </span></span><span style=display:flex><span><span style=color:#75715e>#     include /etc/nginx/conf.d/*.conf;</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># }</span>
 </span></span></code></pre></div><p>Tentar entender esse arquivo nesse estado é um pesadelo. Vamos renomeá-lo e criar um novo arquivo vazio:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#75715e># renomeia o arquivo</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#75715e># renomeia o arquivo</span>
 </span></span><span style=display:flex><span>sudo mv nginx.conf nginx.conf.backup
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># cria um novo arquivo</span>
@@ -228,7 +228,7 @@ Isso não significa que o NGINX não consegue lidar com requests que precisam de
 <p>Nessa seção, vamos colocar a mão na masse e configurar um simples servidor web estático. O intuito dessa seção é introduzir você para a sintaxe fundamental dos conceitos dos arquivos de configuração do NGINX.</p>
 <h3 id=escrevendo-seu-primeiro-arquivo-de-configuração>Escrevendo seu primeiro arquivo de configuração<a hidden class=anchor aria-hidden=true href=#escrevendo-seu-primeiro-arquivo-de-configuração>#</a></h3>
 <p>Comece abrindo seu recém criado <code>nginx.conf</code> usando seu editor de texto favorito, pra esse exemplo, vou usar o nano:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nano /etc/nginx/nginx.conf
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nano /etc/nginx/nginx.conf
 </span></span></code></pre></div><p>Depois de abrir o arquivo, atualize seu conteúdo para que fique dessa forma:</p>
 <pre tabindex=0><code class=language-conf data-lang=conf>events {
 }
@@ -245,7 +245,7 @@ http {
 <p>Não se preocupe se você não entendeu nada além disso nesse momento. Eu vou explicar esse arquivo linha a linha, mas primeiro, vamos ver essa configuração em ação.</p>
 <h3 id=como-validar-e-recarregar-os-arquivos-de-configuração>Como validar e recarregar os arquivos de configuração<a hidden class=anchor aria-hidden=true href=#como-validar-e-recarregar-os-arquivos-de-configuração>#</a></h3>
 <p>Depois de escrever um novo arquivo de configuração ou atualizar um antigo, a primeira coisa a se fazer é checar se existe algum erro de sintaxe no arquivo. O binário do <code>nginx</code> inclui a opção <code>-t</code> que faz exatamente isso</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nginx -t
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nginx -t
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># nginx: the configuration file /etc/nginx/nginx.conf syntax is ok</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># nginx: configuration file /etc/nginx/nginx.conf test is successful</span>
@@ -259,7 +259,7 @@ Existem duas formas de fazer isso:</p>
 </ul>
 <p>O <code>-s</code> é usado para enviar vários sinais para o NGINX. O sinais disponíveis são <code>stop</code>, <code>quit</code>, <code>reload</code>, e <code>reopen</code>. Entre os dois jeitos de atualizar o arquivo, eu prefiro o segundo, simplesmente por que é menos coisas para digitar.</p>
 <p>uma ver que você tenha recarregado o arquivo de configuração rodando o comando <code>nginx -s reload</code>, você pode ver isso em ação fazendo uma request get para o servidor:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -311,7 +311,7 @@ http {
     }
 }
 </code></pre><p>Agora se você mandar uma request para <code>http://nginx.test:80</code> você vai receber &ldquo;resposta da porta 80!&rdquo; como resposta. E se você mandar uma request para <code>http://nginx.test:8080</code> você vai receber &ldquo;resposta da porta 8080!&rdquo; como uma resposta:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl nginx.test:80
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl nginx.test:80
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># resposta da porta 80!</span>
 </span></span><span style=display:flex><span>
@@ -341,7 +341,7 @@ http {
 }
 </code></pre><p>Esse é um exemplo básico de um host virtual. Você está rodando duas aplicações separadas em diferentes <code>server_name</code> no mesmo servidor.</p>
 <p>Se você mandar a request para <code>http://biblioteca.test</code> você vai receber a resposta &ldquo;sua biblioteca local!&rdquo;. Se você mandar uma request para <code>http://bibliotecario.biblioteca.test</code> você vai receber &ldquo;bem vindo bibliotecário!&rdquo; como resposta.</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl http://biblioteca.test
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl http://biblioteca.test
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># sua biblioteca local!</span>
 </span></span><span style=display:flex><span>
@@ -355,7 +355,7 @@ http {
 <h3 id=como-servir-conteúdo-estático-usando-nginx>Como servir conteúdo estático usando NGINX<a hidden class=anchor aria-hidden=true href=#como-servir-conteúdo-estático-usando-nginx>#</a></h3>
 <p>Agora que você tem um bom entendimento de como escrever um arquivo de configuração básico para o NGINX, vamos melhorar a configuração para servir arquivos estáticos ao invés de respostas de texto</p>
 <p>Para servir conteúdo estático, primeiro você deve armazená-lo em algum lugar no seu servidor. Se você listar os arquivos e diretórios na raiz do seu servidor usando <code>ls</code>, você vai achar um diretório chamado <code>/srv</code>:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># lrwxrwxrwx   1 root root    7 Feb  3 00:00 bin -&gt; usr/bin</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># drwxr-xr-x   2 root root 4.0K Dec 31 10:25 boot</span>
@@ -379,11 +379,11 @@ http {
 </span></span><span style=display:flex><span><span style=color:#75715e># drwxr-xr-x   1 root root 4.0K Feb  3 00:00 usr</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># drwxr-xr-x   1 root root 4.0K Feb  3 00:00 var</span>
 </span></span></code></pre></div><p>Esse diretório <code>/srv</code> serve para armazenar conteúdo que deve ser servido pelo sistema. Agora vamos entrar nesse diretório e clonar o código do repositório desse tutorial:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>cd /srv
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>cd /srv
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>git clone https://github.com/felprangel/exemplos-nginx.git
 </span></span></code></pre></div><p>Dentro do diretório <code>exemplos-nginx</code> deve ter um diretório chamado <code>static-demo</code> contendo quatro arquivos no total:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /srv/exemplos-nginx/static-demo
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /srv/exemplos-nginx/static-demo
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># -rw-r--r-- 1 root root 878 Feb 25 00:44 index.html</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># -rw-r--r-- 1 root root 46K Feb 25 00:44 mini.min.css</span>
@@ -409,7 +409,7 @@ http {
 <p>Você pode pensar que deve ter algo errado com o arquivo CSS. Mas na verdade, o problema está no arquivo de configuração.</p>
 <h3 id=lidando-com-tipo-de-arquivo-estático-no-nginx>Lidando com tipo de arquivo estático no NGINX<a hidden class=anchor aria-hidden=true href=#lidando-com-tipo-de-arquivo-estático-no-nginx>#</a></h3>
 <p>Para debugar esse problema, envie uma request para o arquivo CSS no servidor:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -443,7 +443,7 @@ http {
 <p>Você pode pensar que só configurar o tipo de arquivo CSS deve ser o suficiente, já que o HTML está sendo interpretado normalmente, mas não.</p>
 <p>Se você adicionar um contexto <code>types</code> na configuração, o NGINX fica ainda mais bobo e só interpreta os arquivos configurados por você. Então se você só definir o <code>text/css css</code> nesse contexto, o NGINX vai interpretar o arquivo html apenas como texto plano.</p>
 <p>Valide e recarregue a nova configuração e visite o servidor novamente. Envie uma request para o arquivo CSS mais uma vez, e dessa vez o arquivo deve ser interpretado como um arquivo <em>text/css</em></p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Date: Tue, 25 Feb 2025 00:48:15 GMT</span>
@@ -459,7 +459,7 @@ http {
 <p>Mapear os tipos de arquivo com o contexto <code>types</code> pode funcionar para projetos pequenos, mas para projetos grandes vira um pesadelo.</p>
 <p>O NGINX provê uma solução para esse problema. Se você listar os arquivos dentro do diretório <code>/etc/nginx</code> novamente, você vai ver um arquivo chamado <code>mime.types</code>.</p>
 <p>Vamos ver o conteúdo desse arquivo:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-shell data-lang=shell><span style=display:flex><span>cat /etc/mime.types
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>cat /etc/mime.types
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># types {</span>
 </span></span><span style=display:flex><span><span style=color:#75715e>#     text/html                             html htm shtml;</span>
@@ -566,7 +566,7 @@ http {
 }
 </code></pre><p>O antigo contexto <code>types</code> agora foi substituído pela nova diretiva <code>include</code>. Como o nome sugere, essa diretiva permite que o conteúdo de um arquivo seja incluso em outro.</p>
 <p>Valide e recarregue o arquivo de configuração e mande uma request para o arquivo <code>mini.min.css</code> novamente:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/mini.min.css
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -603,7 +603,7 @@ http {
 }
 </code></pre><p>Nós substituímos a diretiva <code>root</code> com o novo contexto <code>location</code>. Esse contexto normalmente fica dentro de blocos de <code>server</code>. Podem existir múltiplos contextos <code>location</code> dentro de um contexto <code>server</code>.</p>
 <p>Se você enviar uma request para <a href=http://nginx.test/machado>http://nginx.test/machado</a>, você vai receber uma resposta 200 e uma lista de personagens do Machado de Assis.</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/machado
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/machado
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -615,7 +615,7 @@ http {
 </span></span><span style=display:flex><span><span style=color:#75715e># Bentinho.</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Capitolina.</span>
 </span></span></code></pre></div><p>Se você mandar uma request para <a href=http://nginx.test/machado-assis>http://nginx.test/machado-assis</a>, você vai receber a mesma resposta:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/machado-assis
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/machado-assis
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -704,7 +704,7 @@ http {
 
 }
 </code></pre><p>Ao enviar uma request para <a href=http://nginx.test/Machado8>http://nginx.test/Machado8</a>, você vai receber a seguinte resposta:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/Machado8
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/Machado8
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -737,7 +737,7 @@ http {
 
 }
 </code></pre><p>Agora se você mandar uma request para <a href=http://nginx.test/Machado8>http://nginx.test/Machado8</a>, você vai ter a seguinte resposta:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/Machado8
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/Machado8
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -805,7 +805,7 @@ http {
 
 }
 </code></pre><p>Fazendo uma request para o servidor, você deve receber uma resposta como a seguinte:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i <span style=color:#e6db74>&#39;http://nginx.test/teste?parametro=valor&#39;</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i <span style=color:#e6db74>&#39;http://nginx.test/teste?parametro=valor&#39;</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Date: Wed, 26 Feb 2025 01:19:20 GMT</span>
@@ -836,7 +836,7 @@ http {
 
 }
 </code></pre><p>Agora a resposta do servidor vai ser como o seguinte:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i <span style=color:#e6db74>&#39;http://nginx.test?nome=felipe&#39;</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i <span style=color:#e6db74>&#39;http://nginx.test?nome=felipe&#39;</span>
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>Nome - felipe
 </span></span></code></pre></div><h3 id=redirecionamentos-e-reescritas>Redirecionamentos e Reescritas<a hidden class=anchor aria-hidden=true href=#redirecionamentos-e-reescritas>#</a></h3>
@@ -866,7 +866,7 @@ http {
     }
 }
 </code></pre><p>Agora se você mandar uma request para <a href=http://nginx.test/pagina_sobre>http://nginx.test/pagina_sobre</a>, você vai ser redirecionado para <a href=http://nginx.test/sobre.html>http://nginx.test/sobre.html</a>:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/pagina_sobre
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test/pagina_sobre
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 307 Temporary Redirect</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -898,7 +898,7 @@ http {
     }
 }
 </code></pre><p>Agora se você mandar uma request para <a href=http://nginx.test/pagina_sobre>http://nginx.test/pagina_sobre</a>, você vai ter uma resposta 200 e o código HTML para a página sobre.html na resposta:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/pagina_sobre
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test/pagina_sobre
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -1023,12 +1023,12 @@ http {
 <p>O <code>try_files</code> é o tipo de diretiva que pode ser usada em um número de variações. Nas próximas seções você vai encontrar outras variações mas eu sugiro que você faça alguma pesquisa na internet sobre os diferentes usos da diretiva.</p>
 <h2 id=logs-no-nginx>Logs no NGINX<a hidden class=anchor aria-hidden=true href=#logs-no-nginx>#</a></h2>
 <p>Por padrão, os arquivos de log do NGINX são localizados dentro da pasta <code>/var/log/nginx</code>. Se você listar o conteúdo deste diretório, você via ver algo como o seguinte:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /var/log/nginx/
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>ls -lh /var/log/nginx/
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># lrwxrwxrwx 1 root root 11 Feb  6 00:26 access.log -&gt; /dev/stdout</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># lrwxrwxrwx 1 root root 11 Feb  6 00:26 error.log -&gt; /dev/stderr</span>
 </span></span></code></pre></div><p>Vamos começar limpando os dois arquivos</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#75715e># deleta os arquivos antigos</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#75715e># deleta os arquivos antigos</span>
 </span></span><span style=display:flex><span>sudo rm /var/log/nginx/access.log /var/log/nginx/error.log
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># criar os novos arquivos</span>
@@ -1038,7 +1038,7 @@ http {
 </span></span><span style=display:flex><span>sudo nginx -s reopen
 </span></span></code></pre></div><p>Se você não disparar um sinal de <code>reopen</code> pro NGINX, ele vai continuar escrevendo logs para as stream de logs antigas e os novos arquivos vão continuar vazios.</p>
 <p>Agora para fazer uma entrada no access log, mande uma request para o servidor.</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -I http://nginx.test
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
@@ -1105,11 +1105,11 @@ http {
 
 }
 </code></pre><p>Como você sabe, a diretiva <code>return</code> só recebe dois parâmetros, mas aqui nós passamos três. Tente recarregar a configuração e você deve ser apresentado com uma mensagem de erro:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nginx -s reload
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo nginx -s reload
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># nginx: [emerg] invalid number of arguments in &#34;return&#34; directive in /etc/nginx/nginx.conf:14</span>
 </span></span></code></pre></div><p>Cheque o conteúdo do log de erro e a mensagem deve estar presente lá também:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo cat /var/log/nginx/error.log
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo cat /var/log/nginx/error.log
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># 2025/03/03 21:49:10 [emerg] 106#106: invalid number of arguments in &#34;return&#34; directive in /etc/nginx/nginx.conf:14</span>
 </span></span></code></pre></div><p>Mensagens de erro tem níveis. Uma entrada <code>notice</code> no log de erro é inofensivo, mas um <code>emerg</code> ou entrada de emergência deve ser resolvida logo.</p>
@@ -1174,13 +1174,14 @@ http {
 <h3 id=node-com-nginx>Node com NGINX<a hidden class=anchor aria-hidden=true href=#node-com-nginx>#</a></h3>
 <p>Agora você sabe como configurar um servidor básico de proxy reverso, você pode servir uma aplicação node usando o NGINX. Eu adicionei uma aplicação demo dentro do repositório que vem com esse artigo.</p>
 <blockquote>
-<p>Estou pressupondo que você tem experiência com Node.js e sabe como iniciar uma aplicação usando o PM2.</p></blockquote>
+<p>Estou pressupondo que você tem experiência com Node.js e sabe como iniciar uma aplicação usando o PM2.</p>
+</blockquote>
 <p>Se você já clonou o repositório dentro do <code>/srv/exemplos-nginx</code> então o projeto <code>node-js-demo</code> deve estar disponível no diretório</p>
 <p>Para essa demo funcionar você vai precisar instalar o Node.js no seu servidor. Você pode fazer isso seguindo as instruções da <a href=https://nodejs.org/en/download>documentação oficial</a></p>
 <p>Essa aplicação de demonstração é um servidor HTTP simples que responde com um status 200 e um payload JSON. Você pode iniciar a aplicação simplesmente executando <code>node app.js</code> mas uma maneira melhor de fazer isso é usando <a href=https://pm2.keymetrics.io/>PM2</a>.</p>
 <p>Para quem não sabe, PM2 é um gerenciador de projetos usado amplamente em projetos node em produção. Se quiser saber mais, esse <a href=https://pm2.keymetrics.io/docs/usage/quick-start/>link</a> pode ajudar.</p>
 <p>Instale PM2 globalmente executando <code>sudo npm install -g pm2</code>. Depois da instalação, execute o seguinte comando dentro do diretório `/srv/exemplos-nginx/node-js-demo:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>pm2 start app.js
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>pm2 start app.js
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># [PM2] Spawning PM2 daemon with pm2_home=/root/.pm2</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># [PM2] PM2 Successfully daemonized</span>
@@ -1193,7 +1194,7 @@ http {
 </span></span><span style=display:flex><span><span style=color:#75715e># └────┴────────────────────┴──────────┴──────┴───────────┴──────────┴──────────┘</span>
 </span></span></code></pre></div><p>Você pode parar a aplicação rodando o comando <code>pm2 stop app</code></p>
 <p>A aplicação deve estar rodando agora, mas não deve ser acessível do lado de fora do servidor. Para verificar se a aplicação está rodando, envie uma request para o http://localhost:3000 de dentro do seu servidor:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i localhost:3000
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i localhost:3000
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Content-Type: application/json</span>
@@ -1219,7 +1220,7 @@ http {
 	}
 }
 </code></pre><p>Nada novo para explicar aqui. Você só está passando a requisição recebido para o aplicação Node.js rodando na porta 3000. Agora se você enviar uma request para o servidor do lado de fora você vai receber uma resposta da seguinte forma:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>curl -i http://nginx.test
 </span></span><span style=display:flex><span><span style=color:#75715e># HTTP/1.1 200 OK</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Server: nginx/1.27.4</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># Date: Sun, 30 Mar 2025 13:35:37 GMT</span>
@@ -1230,7 +1231,7 @@ http {
 </span></span><span style=display:flex><span><span style=color:#75715e># { &#34;status&#34;: &#34;success&#34;, &#34;message&#34;: &#34;Você está aprendendo NGIN&#34; }</span>
 </span></span></code></pre></div><p>Apesar disso funcionar para um servidor básico como esse, você pode ter que adicionar mais algumas diretivas para fazer isso funcionar em um cenário do mundo real dependendo dos requisitos da sua aplicação.</p>
 <p>Por exemplo, se sua aplicação lida com conexões de websocket, então você deve atualizar sua configuração como a seguinte:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>events <span style=color:#f92672>{</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>events <span style=color:#f92672>{</span>
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#f92672>}</span>
 </span></span><span style=display:flex><span>
@@ -1259,7 +1260,7 @@ http {
 <p>Para essa demo funcionar você vai precisar instalar o Node.js no seu servidor. Você pode fazer isso seguindo as instruções da <a href=https://nodejs.org/en/download>documentação oficial</a></p>
 <p>Além disso, você também vai precisar do <a href=https://pm2.keymetrics.io/>PM2</a> para rodar os servidores dessa demo.</p>
 <p>Se você não fez isso ainda, instale o PM2 com o comando <code>npm install -g pm2</code>. Depois da instalação acabar, execute o seguinte comando para executar os 3 servidores:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>pm2 start /srv/exemplos-nginx/load-balancer-demo/server-1.js
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>pm2 start /srv/exemplos-nginx/load-balancer-demo/server-1.js
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>pm2 start /srv/exemplos-nginx/load-balancer-demo/server-2.js
 </span></span><span style=display:flex><span>
@@ -1299,7 +1300,7 @@ http {
 </code></pre><p>A configuração dentro do contexto de <code>server</code> é o mesmo que já vimos antes. Mas o contexto <code>upstream</code> é novo. Um upstream no NGINX é uma coleção de servidores que pode ser tratado como apenas um backend.</p>
 <p>Então os três servidores que inciamos usando PM2 pode ser colocado dentro de apenas um upstream e você deixar que o NGINX faça o balanceamento de carga entre eles.</p>
 <p>Para testar a configuração, você vai ter que mandar mais de uma request para o servidor. Você pode automatizar o processo usando um loop <code>while</code> em bash:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#66d9ef>while</span> sleep 0.5; <span style=color:#66d9ef>do</span> curl http://nginx.test; <span style=color:#66d9ef>done</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span><span style=color:#66d9ef>while</span> sleep 0.5; <span style=color:#66d9ef>do</span> curl http://nginx.test; <span style=color:#66d9ef>done</span>
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># resposta do servidor - 2.</span>
 </span></span><span style=display:flex><span><span style=color:#75715e># resposta do servidor - 3.</span>
@@ -1314,7 +1315,7 @@ http {
 <p>Claro, dependendo da escala do projeto, balancear a carga pode ser muito mais complicado que isso. Mas o objetivo desse artigo é te dar uma base. Você pode parar os servidores node executando <code>pm2 stop all</code></p>
 <h2 id=como-configurar-processos-worker-e-conexões-worker>Como configurar processos worker e conexões worker<a hidden class=anchor aria-hidden=true href=#como-configurar-processos-worker-e-conexões-worker>#</a></h2>
 <p>Como mencionei em seções anteriores, o NGINX pode iniciar múltiplos processos worker, capazes de lidar com milhares de requests cada um.</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl status nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo systemctl status nginx
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># ● nginx.service - A high performance web server and a reverse proxy server</span>
 </span></span><span style=display:flex><span><span style=color:#75715e>#      Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)</span>
@@ -1343,7 +1344,7 @@ http {
     }
 }
 </code></pre><p>A diretiva <code>worker_process</code> escrita no contexto <code>main</code> é responsável por definir o número de processos worker para iniciar. Agora cheque o serviço do NGINX novamente e você deve ver dois processos worker:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-shell data-lang=shell><span style=display:flex><span>sudo systemctl status nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>sudo systemctl status nginx
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># ● nginx.service - A high performance web server and a reverse proxy server</span>
 </span></span><span style=display:flex><span><span style=color:#75715e>#      Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)</span>
@@ -1362,7 +1363,7 @@ http {
 <p>Agora considere que seu servidor rode em um processador com um core de processamento. Se você definir o número de processos worker para 1, aquele único processo vai utilizar 100% da capacidade do processador. Mas se você definir como 2, os 2 processos vão ser capazes de utilizar 50% do processador cada um. Então aumentar o número de processos worker não significa uma performance melhor.</p>
 <p>Uma boa regra a se seguir é determinar o número de processos worker como o número de cores do seu processador.</p>
 <p>Determinar o número de cores do processador no seu servidor é muito fácil no Linux.</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-sh data-lang=sh><span style=display:flex><span>nproc
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>nproc
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># 1</span>
 </span></span></code></pre></div><p>Eu estou em uma máquina virtual de apenas um core, então o <code>nproc</code> identifica que tem apenas um core. Agora que você sabe o número de cores, tudo que resta fazer é definir o número na configuração.</p>
@@ -1384,7 +1385,7 @@ http {
     }
 }
 </code></pre><p>Inspecione o processo do NGINX novamente:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-shell data-lang=shell><span style=display:flex><span>sudo systemctl status nginx
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>sudo systemctl status nginx
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># ● nginx.service - A high performance web server and a reverse proxy server</span>
 </span></span><span style=display:flex><span><span style=color:#75715e>#      Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)</span>
@@ -1401,7 +1402,7 @@ http {
 <p>Além dos processos worker também existem as conexões worker, indicando o número máximo de conexões que um único worker pode processar.</p>
 <p>Assim como o número de processos worker, esse número também está relacionado ao processador e ao número de arquivos que seu sistema operacional pode abrir por core.</p>
 <p>Encontrar esse número é bem fácil no Linux:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-shell data-lang=shell><span style=display:flex><span>ulimit -n
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-shell data-lang=shell><span style=display:flex><span>ulimit -n
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e># 1024</span>
 </span></span></code></pre></div><p>Agora que temos esse número, tudo que nos resta é definir isso na configuração:</p>
@@ -1434,14 +1435,14 @@ http {
 <span>
 Powered by
 <a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
-        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
 </span>
 </footer>
 <a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
 </a>
-<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script>
-<script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script>
+<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script>
+<script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script>
 <script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script>
 </body>
 </html>

@@ -33,7 +33,7 @@ class NotificationManager
 Parece inofensivo, né? Mas na verdade você acabou de criar o equivalente tecnológico de um relacionamento tóxico. Sua NotificationManager está completamente dependente da EmailService. Quer trocar por SMS? Vai ter de refatorar a classe.'>
 <meta name=author content>
 <link rel=canonical href=https://blog.felpo.dev/posts/solid-dependency-inversion-principle/>
-<link crossorigin=anonymous href=/assets/css/stylesheet.6ff46447b1fa3f8a5cc0bcae48088decc3ae37f5fbc99406a3aefc3bf0e6044a.css integrity="sha256-b/RkR7H6P4pcwLyuSAiN7MOuN/X7yZQGo678O/DmBEo=" rel="preload stylesheet" as=style>
+<link crossorigin=anonymous href=/assets/css/stylesheet.5d5c6f9e272755df462c1c24d45bd01c20b7575effbe829627a6ba16edbc3b1e.css integrity="sha256-XVxvnicnVd9GLBwk1FvQHCC3V17/voKWJ6a6Fu28Ox4=" rel="preload stylesheet" as=style>
 <link rel=icon href=https://blog.felpo.dev/favicon.ico>
 <link rel=icon type=image/png sizes=16x16 href=https://blog.felpo.dev/favicon-16x16.png>
 <link rel=icon type=image/png sizes=32x32 href=https://blog.felpo.dev/favicon-32x32.png>
@@ -73,8 +73,8 @@ class EmailService { public function send(string $message): void { echo "Enviand
 <a href=https://blog.felpo.dev/ accesskey=h title="Felpo Blog (Alt + H)">Felpo Blog</a>
 <div class=logo-switches>
 <button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
-<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
 </button>
 </div>
 </div>
@@ -94,13 +94,13 @@ class EmailService { public function send(string $message): void { echo "Enviand
 SOLID Dependency Inversion Principle
 </h1>
 <div class=post-meta>
-<span title='2025-06-09 00:00:00 +0000 UTC'>June 9, 2025</span>
+<span title=2025-06-09T00:00:00+00:00>June 9, 2025</span>
 </div>
 </header>
 <div class="post-content md-content"><p>Você já assistiu aquelas novelas onde todo mundo depende de todo mundo e no final vira aquela bagunça épica? Pois é, seu código também pode virar isso se você não entender o <strong>Princípio da Inversão de Dependência</strong> (Dependency Inversion Principle - DIP), a última letra do famoso SOLID.</p>
 <h2 id=o-drama-antes-da-inversão>O Drama Antes da Inversão<a hidden class=anchor aria-hidden=true href=#o-drama-antes-da-inversão>#</a></h2>
 <p>Imagine que você está desenvolvendo um sistema de notificações. Seu primeiro instinto pode ser algo assim:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailService</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>class</span> <span style=color:#a6e22e>EmailService</span>
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>send</span>(<span style=color:#a6e22e>string</span> $message)<span style=color:#f92672>:</span> <span style=color:#a6e22e>void</span>
 </span></span><span style=display:flex><span>    {
@@ -112,10 +112,10 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>private</span> <span style=color:#a6e22e>EmailService</span> $emailService;
 </span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> __construct()
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>__construct</span>()
 </span></span><span style=display:flex><span>    {
 </span></span><span style=display:flex><span>        $this<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>emailService</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>EmailService</span>(); <span style=color:#75715e>// 🚨 Bandeira vermelha!
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>    }
+</span></span></span><span style=display:flex><span>    }
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>notify</span>(<span style=color:#a6e22e>string</span> $message)<span style=color:#f92672>:</span> <span style=color:#a6e22e>void</span>
 </span></span><span style=display:flex><span>    {
@@ -132,7 +132,7 @@ SOLID Dependency Inversion Principle
 <p>Traduzindo para português humano: &ldquo;Pare de casar com implementações específicas. Prefira contratos (interfaces) que podem ser cumpridos por diferentes fornecedores.&rdquo;</p>
 <h2 id=a-redenção-através-da-abstração>A Redenção Através da Abstração<a hidden class=anchor aria-hidden=true href=#a-redenção-através-da-abstração>#</a></h2>
 <p>Vamos refatorar nosso drama mexicano:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>interface</span> <span style=color:#a6e22e>NotificationServiceInterface</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>interface</span> <span style=color:#a6e22e>NotificationServiceInterface</span>
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>send</span>(<span style=color:#a6e22e>string</span> $message)<span style=color:#f92672>:</span> <span style=color:#a6e22e>void</span>;
 </span></span><span style=display:flex><span>}
@@ -165,10 +165,10 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>private</span> <span style=color:#a6e22e>NotificationServiceInterface</span> $notificationService;
 </span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> __construct(<span style=color:#a6e22e>NotificationServiceInterface</span> $notificationService)
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>__construct</span>(<span style=color:#a6e22e>NotificationServiceInterface</span> $notificationService)
 </span></span><span style=display:flex><span>    {
 </span></span><span style=display:flex><span>        $this<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notificationService</span> <span style=color:#f92672>=</span> $notificationService; <span style=color:#75715e>// ✅ Agora sim!
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>    }
+</span></span></span><span style=display:flex><span>    }
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>notify</span>(<span style=color:#a6e22e>string</span> $message)<span style=color:#f92672>:</span> <span style=color:#a6e22e>void</span>
 </span></span><span style=display:flex><span>    {
@@ -177,19 +177,19 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>}
 </span></span></code></pre></div><p>Agora sim! Sua <code>NotificationManager</code> não sabe (nem quer saber) se está lidando com email, SMS ou pombo correio. Ela só sabe que precisa de algo que implemente <code>NotificationServiceInterface</code>.</p>
 <h2 id=usando-o-código-libertado>Usando o Código Libertado<a hidden class=anchor aria-hidden=true href=#usando-o-código-libertado>#</a></h2>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#75715e>// Criando diferentes tipos de notificação
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>$emailNotifier <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>NotificationManager</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>EmailService</span>());
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#75715e>// Criando diferentes tipos de notificação
+</span></span></span><span style=display:flex><span>$emailNotifier <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>NotificationManager</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>EmailService</span>());
 </span></span><span style=display:flex><span>$smsNotifier <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>NotificationManager</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>SmsService</span>());
 </span></span><span style=display:flex><span>$slackNotifier <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>NotificationManager</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>SlackService</span>());
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>$message <span style=color:#f92672>=</span> <span style=color:#e6db74>&#34;Seu pedido foi processado!&#34;</span>;
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>$emailNotifier<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notify</span>($message);  <span style=color:#75715e>// 📧 Enviando email: Seu pedido foi processado!
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>$smsNotifier<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notify</span>($message);    <span style=color:#75715e>// 📱 Enviando SMS: Seu pedido foi processado!
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>$slackNotifier<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notify</span>($message);  <span style=color:#75715e>// 💬 Postando no Slack: Seu pedido foi processado!
+</span></span></span><span style=display:flex><span>$smsNotifier<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notify</span>($message);    <span style=color:#75715e>// 📱 Enviando SMS: Seu pedido foi processado!
+</span></span></span><span style=display:flex><span>$slackNotifier<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>notify</span>($message);  <span style=color:#75715e>// 💬 Postando no Slack: Seu pedido foi processado!
 </span></span></span></code></pre></div><h2 id=um-exemplo-mais-realista-sistema-de-pagamento>Um Exemplo Mais Realista: Sistema de Pagamento<a hidden class=anchor aria-hidden=true href=#um-exemplo-mais-realista-sistema-de-pagamento>#</a></h2>
 <p>Vamos complicar um pouquinho com um cenário mais próximo da vida real:</p>
-<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>interface</span> <span style=color:#a6e22e>PaymentGatewayInterface</span>
+<div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-php data-lang=php><span style=display:flex><span><span style=color:#66d9ef>interface</span> <span style=color:#a6e22e>PaymentGatewayInterface</span>
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>processPayment</span>(<span style=color:#a6e22e>float</span> $amount, <span style=color:#66d9ef>array</span> $paymentData)<span style=color:#f92672>:</span> <span style=color:#a6e22e>bool</span>;
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>getTransactionId</span>()<span style=color:#f92672>:</span> <span style=color:#a6e22e>string</span>;
@@ -204,7 +204,7 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>        $this<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>transactionId</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;PAYPAL_&#39;</span> <span style=color:#f92672>.</span> <span style=color:#a6e22e>uniqid</span>();
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>echo</span> <span style=color:#e6db74>&#34;💳 Processando R$ </span><span style=color:#e6db74>{</span>$amount<span style=color:#e6db74>}</span><span style=color:#e6db74> via PayPal</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>&#34;</span>;
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>return</span> <span style=color:#66d9ef>true</span>; <span style=color:#75715e>// Simula sucesso
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>    }
+</span></span></span><span style=display:flex><span>    }
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>getTransactionId</span>()<span style=color:#f92672>:</span> <span style=color:#a6e22e>string</span>
 </span></span><span style=display:flex><span>    {
@@ -221,7 +221,7 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>        $this<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>transactionId</span> <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;STRIPE_&#39;</span> <span style=color:#f92672>.</span> <span style=color:#a6e22e>uniqid</span>();
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>echo</span> <span style=color:#e6db74>&#34;💰 Processando R$ </span><span style=color:#e6db74>{</span>$amount<span style=color:#e6db74>}</span><span style=color:#e6db74> via Stripe</span><span style=color:#ae81ff>\n</span><span style=color:#e6db74>&#34;</span>;
 </span></span><span style=display:flex><span>        <span style=color:#66d9ef>return</span> <span style=color:#66d9ef>true</span>; <span style=color:#75715e>// Simula sucesso
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>    }
+</span></span></span><span style=display:flex><span>    }
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>getTransactionId</span>()<span style=color:#f92672>:</span> <span style=color:#a6e22e>string</span>
 </span></span><span style=display:flex><span>    {
@@ -233,7 +233,7 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>{
 </span></span><span style=display:flex><span>    <span style=color:#66d9ef>private</span> <span style=color:#a6e22e>PaymentGatewayInterface</span> $gateway;
 </span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> __construct(<span style=color:#a6e22e>PaymentGatewayInterface</span> $gateway)
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>public</span> <span style=color:#66d9ef>function</span> <span style=color:#a6e22e>__construct</span>(<span style=color:#a6e22e>PaymentGatewayInterface</span> $gateway)
 </span></span><span style=display:flex><span>    {
 </span></span><span style=display:flex><span>        $this<span style=color:#f92672>-&gt;</span><span style=color:#a6e22e>gateway</span> <span style=color:#f92672>=</span> $gateway;
 </span></span><span style=display:flex><span>    }
@@ -257,7 +257,7 @@ SOLID Dependency Inversion Principle
 </span></span><span style=display:flex><span>}
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span><span style=color:#75715e>// Uso flexível
-</span></span></span><span style=display:flex><span><span style=color:#75715e></span>$paypalProcessor <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>PaymentProcessor</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>PayPalGateway</span>());
+</span></span></span><span style=display:flex><span>$paypalProcessor <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>PaymentProcessor</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>PayPalGateway</span>());
 </span></span><span style=display:flex><span>$stripeProcessor <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>PaymentProcessor</span>(<span style=color:#66d9ef>new</span> <span style=color:#a6e22e>StripeGateway</span>());
 </span></span><span style=display:flex><span>
 </span></span><span style=display:flex><span>$customerData <span style=color:#f92672>=</span> [<span style=color:#e6db74>&#39;email&#39;</span> <span style=color:#f92672>=&gt;</span> <span style=color:#e6db74>&#39;cliente@exemplo.com&#39;</span>];
@@ -290,14 +290,14 @@ SOLID Dependency Inversion Principle
 <span>
 Powered by
 <a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
-        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
 </span>
 </footer>
 <a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
 </a>
-<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script>
-<script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script>
+<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script>
+<script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script>
 <script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script>
 </body>
 </html>

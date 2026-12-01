@@ -9,7 +9,7 @@
 Antes de entrar nos tópicos, vale guardar a ideia que atravessa o livro inteiro: arquitetura é sobre analisar trade-offs. Tudo depende, não existe bala de prata. E se você olhou para uma ferramenta e não enxergou nenhuma desvantagem nela, provavelmente ainda não a conhece bem o suficiente.">
 <meta name=author content>
 <link rel=canonical href=https://blog.felpo.dev/posts/fundamentos-da-arquitetura-de-software/>
-<link crossorigin=anonymous href=/assets/css/stylesheet.6ff46447b1fa3f8a5cc0bcae48088decc3ae37f5fbc99406a3aefc3bf0e6044a.css integrity="sha256-b/RkR7H6P4pcwLyuSAiN7MOuN/X7yZQGo678O/DmBEo=" rel="preload stylesheet" as=style>
+<link crossorigin=anonymous href=/assets/css/stylesheet.5d5c6f9e272755df462c1c24d45bd01c20b7575effbe829627a6ba16edbc3b1e.css integrity="sha256-XVxvnicnVd9GLBwk1FvQHCC3V17/voKWJ6a6Fu28Ox4=" rel="preload stylesheet" as=style>
 <link rel=icon href=https://blog.felpo.dev/favicon.ico>
 <link rel=icon type=image/png sizes=16x16 href=https://blog.felpo.dev/favicon-16x16.png>
 <link rel=icon type=image/png sizes=32x32 href=https://blog.felpo.dev/favicon-32x32.png>
@@ -47,8 +47,8 @@ Antes de entrar nos tópicos, vale guardar a ideia que atravessa o livro inteiro
 <a href=https://blog.felpo.dev/ accesskey=h title="Felpo Blog (Alt + H)">Felpo Blog</a>
 <div class=logo-switches>
 <button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
-<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
 </button>
 </div>
 </div>
@@ -68,7 +68,7 @@ Antes de entrar nos tópicos, vale guardar a ideia que atravessa o livro inteiro
 Fundamentos da Arquitetura de Software
 </h1>
 <div class=post-meta>
-<span title='2026-08-11 00:00:00 +0000 UTC'>August 11, 2026</span>
+<span title=2026-08-11T00:00:00+00:00>August 11, 2026</span>
 </div>
 </header>
 <div class="post-content md-content"><p>Continuando meu flerte com arquitetura de software, dessa vez foi a vez de <em>Fundamentos da Arquitetura de Software: uma abordagem de engenharia</em>, do Mark Richards e Neal Ford. E, como sempre, esse artigo é mais para mim do que para qualquer outra pessoa.</p>
@@ -77,36 +77,44 @@ Fundamentos da Arquitetura de Software
 <p>O livro começa listando as expectativas do papel. Isoladas, várias parecem óbvias; juntas, elas desenham um trabalho bem diferente do que normalmente se imagina.</p>
 <h3 id=tomar-decisões-de-arquitetura>Tomar decisões de arquitetura<a hidden class=anchor aria-hidden=true href=#tomar-decisões-de-arquitetura>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve estabelecer as decisões da arquitetura e os princípios do design usados para orientar as decisões de tecnologia dentro da equipe, do departamento ou em toda a empresa.</p></blockquote>
+<p>Um arquiteto deve estabelecer as decisões da arquitetura e os princípios do design usados para orientar as decisões de tecnologia dentro da equipe, do departamento ou em toda a empresa.</p>
+</blockquote>
 <p>A palavra-chave aqui é <strong>orientar</strong>. Um arquiteto não diz &ldquo;vamos usar React no frontend&rdquo;. Ele diz &ldquo;vamos usar um framework reativo no frontend&rdquo; — e aí os engenheiros escolhem entre React, Vue, Angular, o que fizer mais sentido para o contexto e para o time.</p>
 <p>Mas às vezes o arquiteto precisa sim cravar uma tecnologia específica, porque aquela escolha é o que preserva alguma característica da arquitetura (escalabilidade, desempenho, disponibilidade). Nesse caso, continua sendo uma decisão arquitetural. O critério não é o nível de detalhe da escolha, é o motivo dela.</p>
 <h3 id=analisar-continuamente-a-arquitetura>Analisar continuamente a arquitetura<a hidden class=anchor aria-hidden=true href=#analisar-continuamente-a-arquitetura>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve analisar continuamente a arquitetura e o ambiente de tecnologia atual, para então recomendar soluções de melhorias.</p></blockquote>
+<p>Um arquiteto deve analisar continuamente a arquitetura e o ambiente de tecnologia atual, para então recomendar soluções de melhorias.</p>
+</blockquote>
 <p>O &ldquo;continuamente&rdquo; é a parte importante. Arquitetura não é uma entrega do começo do projeto: aquele diagrama desenhado no kickoff e nunca mais revisitado já não descreve o sistema alguns meses depois.</p>
 <h3 id=manter-se-atualizado-com-as-últimas-tendências>Manter-se atualizado com as últimas tendências<a hidden class=anchor aria-hidden=true href=#manter-se-atualizado-com-as-últimas-tendências>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve ficar atualizado com as últimas tendências da tecnologia e do setor.</p></blockquote>
+<p>Um arquiteto deve ficar atualizado com as últimas tendências da tecnologia e do setor.</p>
+</blockquote>
 <p>Atualizado no sentido de saber que as coisas existem e entender qual problema cada uma resolve. Isso é diferente de adotar tudo o que aparece.</p>
 <h3 id=assegurar-a-conformidade-com-as-decisões>Assegurar a conformidade com as decisões<a hidden class=anchor aria-hidden=true href=#assegurar-a-conformidade-com-as-decisões>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve assegurar a conformidade com as decisões de arquitetura e princípios de design.</p></blockquote>
+<p>Um arquiteto deve assegurar a conformidade com as decisões de arquitetura e princípios de design.</p>
+</blockquote>
 <p>Ou seja, o arquiteto verifica continuamente se as equipes de desenvolvimento estão seguindo as decisões e os princípios definidos. Uma decisão que ninguém acompanha acaba virando só uma sugestão.</p>
 <h3 id=exposição-e-experiência-diversificadas>Exposição e experiência diversificadas<a hidden class=anchor aria-hidden=true href=#exposição-e-experiência-diversificadas>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve se expor a tecnologias, estruturas, plataformas e ambientes múltiplos e diversificados.</p></blockquote>
+<p>Um arquiteto deve se expor a tecnologias, estruturas, plataformas e ambientes múltiplos e diversificados.</p>
+</blockquote>
 <p>Aqui entra o conceito de <strong>profissional em T</strong>: profundidade em alguma coisa, mas conhecimento em vários assuntos. Não é preciso ser o maior especialista do mundo em cinco tecnologias — é preciso conhecer cinco caminhos possíveis para o mesmo problema e saber por que escolheria cada um.</p>
 <h3 id=ter-conhecimento-sobre-o-domínio-do-negócio>Ter conhecimento sobre o domínio do negócio<a hidden class=anchor aria-hidden=true href=#ter-conhecimento-sobre-o-domínio-do-negócio>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve ter certo nível de especialização no domínio do negócio.</p></blockquote>
+<p>Um arquiteto deve ter certo nível de especialização no domínio do negócio.</p>
+</blockquote>
 <p>Isso conversa direto com <a href=https://blog.felpo.dev/posts/domain-driven-design/>Domain-Driven Design</a>. O arquiteto precisa usar a <strong>linguagem ubíqua</strong> e conhecer bem o domínio para conversar com os stakeholders do projeto e conseguir arquitetar em cima do problema real.</p>
 <h3 id=ter-habilidades-interpessoais>Ter habilidades interpessoais<a hidden class=anchor aria-hidden=true href=#ter-habilidades-interpessoais>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve ter habilidades interpessoais excepcionais, inclusive trabalho em equipe, facilitação e liderança.</p></blockquote>
+<p>Um arquiteto deve ter habilidades interpessoais excepcionais, inclusive trabalho em equipe, facilitação e liderança.</p>
+</blockquote>
 <p>E aqui a ponte é com <a href=https://blog.felpo.dev/posts/como-fazer-amigos-e-influenciar-pessoas/>Como fazer amigos e influenciar pessoas</a>. Mais uma vez a mesma conclusão: <code>soft skill</code> é, por vezes, mais importante que uma boa <code>hard skill</code>. Uma decisão tecnicamente correta que ninguém no time comprou dificilmente sai do papel.</p>
 <h3 id=entender-e-lidar-bem-com-questões-políticas>Entender e lidar bem com questões políticas<a hidden class=anchor aria-hidden=true href=#entender-e-lidar-bem-com-questões-políticas>#</a></h3>
 <blockquote>
-<p>Um arquiteto deve entender o clima político da empresa e conseguir lidar bem com ele.</p></blockquote>
+<p>Um arquiteto deve entender o clima político da empresa e conseguir lidar bem com ele.</p>
+</blockquote>
 <p>As decisões de arquitetura afetam o trabalho, o escopo e as prioridades de outras pessoas, e cada uma delas tem algum poder de veto informal. Entender esse ambiente faz parte do trabalho.</p>
 <h2 id=pensamento-arquitetônico>Pensamento arquitetônico<a hidden class=anchor aria-hidden=true href=#pensamento-arquitetônico>#</a></h2>
 <p>Esse foi o ponto que mais me pegou no livro: um arquiteto de software não é um engenheiro de software.</p>
@@ -168,14 +176,14 @@ Fundamentos da Arquitetura de Software
 <span>
 Powered by
 <a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
-        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
 </span>
 </footer>
 <a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
 </a>
-<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script>
-<script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script>
+<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script>
+<script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script>
 <script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!doctype html><html lang=en dir=auto data-theme=auto>
 <head>
-<meta name=generator content="Hugo 0.147.0"><meta charset=utf-8>
+<meta name=generator content="Hugo 0.158.0"><meta charset=utf-8>
 <meta http-equiv=X-UA-Compatible content="IE=edge">
 <meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no">
 <meta name=robots content="index, follow">
@@ -8,7 +8,7 @@
 <meta name=description content>
 <meta name=author content>
 <link rel=canonical href=https://blog.felpo.dev/>
-<link crossorigin=anonymous href=/assets/css/stylesheet.6ff46447b1fa3f8a5cc0bcae48088decc3ae37f5fbc99406a3aefc3bf0e6044a.css integrity="sha256-b/RkR7H6P4pcwLyuSAiN7MOuN/X7yZQGo678O/DmBEo=" rel="preload stylesheet" as=style>
+<link crossorigin=anonymous href=/assets/css/stylesheet.5d5c6f9e272755df462c1c24d45bd01c20b7575effbe829627a6ba16edbc3b1e.css integrity="sha256-XVxvnicnVd9GLBwk1FvQHCC3V17/voKWJ6a6Fu28Ox4=" rel="preload stylesheet" as=style>
 <link rel=icon href=https://blog.felpo.dev/favicon.ico>
 <link rel=icon type=image/png sizes=16x16 href=https://blog.felpo.dev/favicon-16x16.png>
 <link rel=icon type=image/png sizes=32x32 href=https://blog.felpo.dev/favicon-32x32.png>
@@ -40,8 +40,8 @@
 <a href=https://blog.felpo.dev/ accesskey=h title="Felpo Blog (Alt + H)">Felpo Blog</a>
 <div class=logo-switches>
 <button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
-<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
 </button>
 </div>
 </div>
@@ -57,6 +57,21 @@
 <main class=main>
 <article class=post-entry>
 <header class=entry-header>
+<h2 class=entry-hint-parent>SOLID Dependency Inversion Principle
+</h2>
+</header>
+<div class=entry-content>
+<p>Você já assistiu aquelas novelas onde todo mundo depende de todo mundo e no final vira aquela bagunça épica? Pois é, seu código também pode virar isso se você não entender o Princípio da Inversão de Dependência (Dependency Inversion Principle - DIP), a última letra do famoso SOLID.
+O Drama Antes da Inversão Imagine que você está desenvolvendo um sistema de notificações. Seu primeiro instinto pode ser algo assim:
+class EmailService { public function send(string $message): void { echo "Enviando email: " . $message . "\n"; } } class NotificationManager { private EmailService $emailService; public function __construct() { $this->emailService = new EmailService(); // 🚨 Bandeira vermelha! } public function notify(string $message): void { $this->emailService->send($message); } } Parece inofensivo, né? Mas na verdade você acabou de criar o equivalente tecnológico de um relacionamento tóxico. Sua NotificationManager está completamente dependente da EmailService. Quer trocar por SMS? Vai ter de refatorar a classe.
+...</p>
+</div>
+<footer class=entry-footer>
+<span title=2025-06-09T00:00:00+00:00>June 9, 2025</span></footer>
+<a class=entry-link aria-label="post link to SOLID Dependency Inversion Principle" href=https://blog.felpo.dev/posts/solid-dependency-inversion-principle/></a>
+</article>
+<article class=post-entry>
+<header class=entry-header>
 <h2 class=entry-hint-parent>SOLID Interface Segregation Principle
 </h2>
 </header>
@@ -66,7 +81,7 @@ Em termos práticos, isso significa que é melhor ter várias interfaces pequena
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-06-08 00:00:00 +0000 UTC'>June 8, 2025</span></footer>
+<span title=2025-06-08T00:00:00+00:00>June 8, 2025</span></footer>
 <a class=entry-link aria-label="post link to SOLID Interface Segregation Principle" href=https://blog.felpo.dev/posts/solid-interface-segregation-principle/></a>
 </article>
 <article class=post-entry>
@@ -81,7 +96,7 @@ Se φ(x) é uma propriedade demonstrável dos objetos x de tipo T, então φ(y) 
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-06-05 00:00:00 +0000 UTC'>June 5, 2025</span></footer>
+<span title=2025-06-05T00:00:00+00:00>June 5, 2025</span></footer>
 <a class=entry-link aria-label="post link to SOLID Liskov Substitution Principle" href=https://blog.felpo.dev/posts/solid-liskov-substitution-principle/></a>
 </article>
 <article class=post-entry>
@@ -95,7 +110,7 @@ Bem-vindo ao mundo maravilhoso do código que não segue o Princípio Aberto/Fec
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-06-01 00:00:00 +0000 UTC'>June 1, 2025</span></footer>
+<span title=2025-06-01T00:00:00+00:00>June 1, 2025</span></footer>
 <a class=entry-link aria-label="post link to SOLID Open Closed Principle" href=https://blog.felpo.dev/posts/solid-open-closed-principle/></a>
 </article>
 <article class=post-entry>
@@ -110,7 +125,7 @@ O Problema: A Classe Canivete Suíço Imagine que você está no escritório e e
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-05-26 00:00:00 +0000 UTC'>May 26, 2025</span></footer>
+<span title=2025-05-26T00:00:00+00:00>May 26, 2025</span></footer>
 <a class=entry-link aria-label="post link to SOLID Single Responsability Principle" href=https://blog.felpo.dev/posts/solid-single-responsability-principle/></a>
 </article>
 <article class=post-entry>
@@ -126,7 +141,7 @@ Não vende fiado Só aceita trocas com produto em perfeito estado Aceita pagamen
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-04-11 00:00:00 +0000 UTC'>April 11, 2025</span></footer>
+<span title=2025-04-11T00:00:00+00:00>April 11, 2025</span></footer>
 <a class=entry-link aria-label="post link to Entendendo as Diferenças entre Regras de Negócio, Requisitos Funcionais e Não Funcionais" href=https://blog.felpo.dev/posts/entendendo-as-diferen%C3%A7as-entre-regras-de-neg%C3%B3cio-requisitos-funcionais-e-n%C3%A3o-funcionais/></a>
 </article>
 <article class=post-entry>
@@ -141,7 +156,7 @@ Entender os arquivos de configuração do NGINX Configurar o NGINX como um servi
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-03-31 00:00:00 +0000 UTC'>March 31, 2025</span></footer>
+<span title=2025-03-31T00:00:00+00:00>March 31, 2025</span></footer>
 <a class=entry-link aria-label="post link to Guia básico de NGINX" href=https://blog.felpo.dev/posts/guia-b%C3%A1sico-de-nginx/></a>
 </article>
 <article class=post-entry>
@@ -156,7 +171,7 @@ Profissionalismo Profissionalismo = Responsabilidade Não cause danos ao funcion
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-03-01 00:00:00 +0000 UTC'>March 1, 2025</span></footer>
+<span title=2025-03-01T00:00:00+00:00>March 1, 2025</span></footer>
 <a class=entry-link aria-label="post link to As partes importantes de Clean Coder (O Codificador Limpo)" href=https://blog.felpo.dev/posts/as-partes-importantes-de-clean-coder-o-codificador-limpo/></a>
 </article>
 <article class=post-entry>
@@ -170,7 +185,7 @@ Mas… e agora? O que fazer depois de instalar o Arch Linux? Relaxa, aqui está 
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-02-02 00:00:00 +0000 UTC'>February 2, 2025</span></footer>
+<span title=2025-02-02T00:00:00+00:00>February 2, 2025</span></footer>
 <a class=entry-link aria-label="post link to O que fazer depois de instalar o Arch Linux: o Guia para Dominar o Universo (ou pelo menos o seu PC)" href=https://blog.felpo.dev/posts/o-que-fazer-depois-de-instalar-o-arch-linux/></a>
 </article>
 <article class=post-entry>
@@ -183,7 +198,7 @@ Mas… e agora? O que fazer depois de instalar o Arch Linux? Relaxa, aqui está 
 ...</p>
 </div>
 <footer class=entry-footer>
-<span title='2025-01-29 00:00:00 +0000 UTC'>January 29, 2025</span></footer>
+<span title=2025-01-29T00:00:00+00:00>January 29, 2025</span></footer>
 <a class=entry-link aria-label="post link to Meu ambiente de desenvolvimento 2025" href=https://blog.felpo.dev/posts/meu-ambiente-de-desenvolvimento-2025/></a>
 </article>
 <footer class=page-footer>
@@ -199,14 +214,14 @@ Mas… e agora? O que fazer depois de instalar o Arch Linux? Relaxa, aqui está 
 <span>
 Powered by
 <a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
-        <a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a>
 </span>
 </footer>
 <a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
 </a>
-<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10)),menu.onscroll=function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)}}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var t=this.getAttribute("href").substr(1);window.matchMedia("(prefers-reduced-motion: reduce)").matches?document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView():document.querySelector(`[id='${decodeURIComponent(t)}']`).scrollIntoView({behavior:"smooth"}),t==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${t}`)})})</script>
-<script>var toplink=document.getElementById("top-link");window.onscroll=function(){const e=window.innerHeight;document.body.scrollTop>e||document.documentElement.scrollTop>e?toplink.classList.remove("hidden"):toplink.classList.add("hidden")}</script>
+<script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script>
+<script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script>
 <script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script>
 </body>
 </html>
